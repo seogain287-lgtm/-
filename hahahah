@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>정민이의 생일 🎂</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <canvas id="fireworks"></canvas>
+
+  <div class="container">
+
+    <div class="sparkles">✨ 🎀 ✨</div>
+
+    <h1>Happy Birthday!</h1>
+
+    <p class="subtitle">
+      세상에서 가장 특별한 사람에게 💕
+    </p>
+
+    <!-- 사진 -->
+    <div class="photo">
+      <img src="photo.jpg" alt="우리 사진">
+    </div>
+
+    <h2>정민아, 생일 축하해 🎂</h2>
+
+    <!-- 만난 날짜 카운트 -->
+    <div class="memory-counter">
+      <p>우리가 처음 만난 날부터</p>
+
+      <div id="days">84</div>
+
+      <p>일째 💕</p>
+
+      <span>2026.06.09 ~ 오늘</span>
+    </div>
+
+    <!-- 생일 메시지 -->
+    <p class="message">
+      태어나줘서 고마워.<br>
+      그리고 내 곁에 있어줘서 고마워 ❤️<br><br>
+
+      앞으로도 행복한 일만 가득했으면 좋겠어.<br>
+      내가 항상 옆에 있을게 🥰
+    </p>
+
+    <!-- 음악 버튼 -->
+    <button id="musicBtn">
+      🎵 생일축하 노래 듣기
+    </button>
+
+    <!-- 선물 버튼 -->
+    <button id="birthdayBtn">
+      🎁 선물 열어보기
+    </button>
+
+    <!-- 숨겨진 편지 -->
+    <div id="secretMessage" class="hidden">
+
+      <div class="heart">❤️</div>
+
+      <h2>정민아 사랑해 💕</h2>
+
+      <p>
+        오늘은 네가 태어난 정말 특별한 날이야.<br><br>
+
+        내가 너를 만나게 된 것도,<br>
+        함께 추억을 만들어가고 있는 것도<br>
+        너무 행복해.<br><br>
+
+        앞으로 더 많은 날들을<br>
+        같이 웃으면서 보내고 싶어.<br><br>
+
+        다시 한 번 생일 정말 축하해 🎂<br>
+        세상에서 제일 행복한 하루 보내 ❤️
+      </p>
+
+    </div>
+
+    <p class="footer">
+      2026.06.09 💕
+    </p>
+
+  </div>
+
+  <!-- 배경음악 -->
+  <audio id="bgm" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+
+  font-family: Arial, sans-serif;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffd6e7,
+      #fff0f6,
+      #ffe4ef
+    );
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  overflow-x: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 500px;
+
+  margin: 40px 0;
+  padding: 40px 25px;
+
+  text-align: center;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  border-radius: 30px;
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.12);
+
+  backdrop-filter: blur(10px);
+
+  position: relative;
+  z-index: 2;
+}
+
+/* 반짝이 */
+
+.sparkles {
+  font-size: 25px;
+  margin-bottom: 15px;
+
+  animation: sparkle 1.5s infinite;
+}
+
+/* 제목 */
+
+h1 {
+  margin: 0;
+
+  font-size: 42px;
+
+  color: #ff5c93;
+
+  font-weight: 800;
+}
+
+.subtitle {
+  color: #777;
+
+  margin-top: 12px;
+}
+
+/* 사진 */
+
+.photo img {
+  width: 85%;
+  max-width: 350px;
+
+  margin: 25px auto;
+
+  display: block;
+
+  border-radius: 25px;
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.15);
+
+  transition: 0.4s;
+}
+
+.photo img:hover {
+  transform: scale(1.03);
+}
+
+/* 제목 */
+
+h2 {
+  color: #ff4f89;
+
+  margin-bottom: 20px;
+}
+
+/* 날짜 카운트 */
+
+.memory-counter {
+  margin: 30px 0;
+
+  padding: 25px;
+
+  border-radius: 25px;
+
+  background: #fff5f8;
+
+  box-shadow:
+    0 5px 15px rgba(255, 100, 150, 0.1);
+}
+
+.memory-counter p {
+  margin: 5px;
+
+  color: #777;
+}
+
+#days {
+  font-size: 60px;
+
+  font-weight: bold;
+
+  color: #ff5c93;
+
+  margin: 5px 0;
+}
+
+.memory-counter span {
+  font-size: 13px;
+
+  color: #aaa;
+}
+
+/* 메시지 */
+
+.message {
+  color: #555;
+
+  line-height: 1.9;
+
+  font-size: 16px;
+}
+
+/* 버튼 */
+
+button {
+  display: block;
+
+  width: 80%;
+
+  margin: 15px auto;
+
+  border: none;
+
+  padding: 15px 20px;
+
+  border-radius: 30px;
+
+  background: #ff6b9d;
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 7px 15px rgba(255, 107, 157, 0.35);
+
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+
+  background: #ff4f89;
+}
+
+/* 음악 버튼 */
+
+#musicBtn {
+  background: #ff91b5;
+}
+
+/* 숨겨진 편지 */
+
+.hidden {
+  display: none;
+}
+
+#secretMessage {
+  margin-top: 30px;
+
+  padding: 25px;
+
+  border-radius: 25px;
+
+  background: #fff0f6;
+
+  animation: appear 0.8s ease;
+}
+
+#secretMessage p {
+  color: #666;
+
+  line-height: 1.9;
+}
+
+/* 하트 */
+
+.heart {
+  font-size: 60px;
+
+  animation: heartBeat 1s infinite;
+}
+
+/* 아래 문구 */
+
+.footer {
+  margin-top: 30px;
+
+  font-size: 12px;
+
+  color: #aaa;
+}
+
+/* 폭죽 캔버스 */
+
+#fireworks {
+  position: fixed;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 100%;
+
+  pointer-events: none;
+
+  z-index: 5;
+}
+
+/* 애니메이션 */
+
+@keyframes sparkle {
+
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+
+}
+
+@keyframes heartBeat {
+
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+
+}
+
+@keyframes appear {
+
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0);
+  }
+
+}
+/* =========================
+   우리의 만난 날짜
+========================= */
+
+const startDate = new Date("2026-06-09");
+const today = new Date();
+
+startDate.setHours(0, 0, 0, 0);
+today.setHours(0, 0, 0, 0);
+
+const difference = today - startDate;
+
+const days =
+  Math.floor(
+    difference / (1000 * 60 * 60 * 24)
+  ) + 1;
+
+document.getElementById("days").textContent = days;
+
+
+/* =========================
+   음악
+========================= */
+
+const bgm =
+  document.getElementById("bgm");
+
+const musicBtn =
+  document.getElementById("musicBtn");
+
+musicBtn.addEventListener("click", () => {
+
+  if (bgm.paused) {
+
+    bgm.play();
+
+    musicBtn.textContent =
+      "🔇 음악 끄기";
+
+  } else {
+
+    bgm.pause();
+
+    musicBtn.textContent =
+      "🎵 생일축하 노래 듣기";
+
+  }
+
+});
+
+
+/* =========================
+   선물 열기
+========================= */
+
+const birthdayBtn =
+  document.getElementById("birthdayBtn");
+
+const secretMessage =
+  document.getElementById("secretMessage");
+
+birthdayBtn.addEventListener("click", () => {
+
+  secretMessage.classList.remove("hidden");
+
+  birthdayBtn.style.display =
+    "none";
+
+  createFireworks();
+
+});
+
+
+/* =========================
+   폭죽
+========================= */
+
+const canvas =
+  document.getElementById("fireworks");
+
+const ctx =
+  canvas.getContext("2d");
+
+canvas.width =
+  window.innerWidth;
+
+canvas.height =
+  window.innerHeight;
+
+window.addEventListener("resize", () => {
+
+  canvas.width =
+    window.innerWidth;
+
+  canvas.height =
+    window.innerHeight;
+
+});
+
+
+let particles = [];
+
+
+/* 폭죽 하나 만들기 */
+
+function createFirework(x, y) {
+
+  const particleCount = 70;
+
+  for (
+    let i = 0;
+    i < particleCount;
+    i++
+  ) {
+
+    const angle =
+      Math.random() *
+      Math.PI * 2;
+
+    const speed =
+      Math.random() * 5 + 2;
+
+    particles.push({
+
+      x: x,
+
+      y: y,
+
+      velocityX:
+        Math.cos(angle) * speed,
+
+      velocityY:
+        Math.sin(angle) * speed,
+
+      life: 100,
+
+      size:
+        Math.random() * 3 + 2,
+
+      hue:
+        Math.random() * 360
+
+    });
+
+  }
+
+}
+
+
+/* 폭죽 여러 개 */
+
+function createFireworks() {
+
+  createFirework(
+    canvas.width * 0.2,
+    canvas.height * 0.3
+  );
+
+  setTimeout(() => {
+
+    createFirework(
+      canvas.width * 0.8,
+      canvas.height * 0.25
+    );
+
+  }, 300);
+
+  setTimeout(() => {
+
+    createFirework(
+      canvas.width * 0.5,
+      canvas.height * 0.2
+    );
+
+  }, 600);
+
+  setTimeout(() => {
+
+    createFirework(
+      canvas.width * 0.3,
+      canvas.height * 0.5
+    );
+
+  }, 900);
+
+  setTimeout(() => {
+
+    createFirework(
+      canvas.width * 0.7,
+      canvas.height * 0.45
+    );
+
+  }, 1200);
+
+}
+
+
+/* 폭죽 애니메이션 */
+
+function animateFireworks() {
+
+  ctx.clearRect(
+    0,
+    0,
+    canvas.width,
+    canvas.height
+  );
+
+  particles.forEach(
+    (particle, index) => {
+
+      particle.x +=
+        particle.velocityX;
+
+      particle.y +=
+        particle.velocityY;
+
+      particle.velocityY +=
+        0.05;
+
+      particle.life--;
+
+      ctx.beginPath();
+
+      ctx.arc(
+        particle.x,
+        particle.y,
+        particle.size,
+        0,
+        Math.PI * 2
+      );
+
+      ctx.fillStyle =
+        `hsla(
+          ${particle.hue},
+          90%,
+          65%,
+          ${particle.life / 100}
+        )`;
+
+      ctx.fill();
+
+      if (
+        particle.life <= 0
+      ) {
+
+        particles.splice(
+          index,
+          1
+        );
+
+      }
+
+    }
+  );
+
+  requestAnimationFrame(
+    animateFireworks
+  );
+
+}
+
+animateFireworks();
